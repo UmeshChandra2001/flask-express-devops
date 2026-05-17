@@ -1,0 +1,65 @@
+    1  cd TuteDude-Assignments/flask-express-devops/
+    2  sudo apt update
+    3  sudo apt install -y gnupg software-properties-common curl unzip
+    4  curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+    5  echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] \
+https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+    6  sudo apt update
+    7  sudo apt install terraform -y
+    8  terraform -version
+    9  mkdir terraform
+   10  cd terraform/
+   11  terraform init
+   12  terraform validate
+   13  terraform plan
+   14  terraform apply -auto-approve
+   15  chmod 400 ~/.ssh/my-ec2-key.pem
+   16  cd ..
+   17  ls -al
+   18  git init
+   19  git add terraform/
+   20  git status
+   21  git comit -m "pushingterraform files"
+   22  git commit -m "pushingterraform files"
+   23  git branch -M main
+   24  git remote add origin https://github.com/UmeshChandra2001/flask-express-devops.git
+   25  git push -u origin main
+   26  git push -u origin main2
+   27  git branch -M main2
+   28  git remote add origin https://github.com/UmeshChandra2001/flask-express-devops.git
+   29  git push -u origin main2
+   30  nano .gitignore
+   31  git rm -r --cached terraform/.terraform
+   32  git rm -r --cached flask-backend/venv
+   33  git status
+   34  git add terraform/
+   35  git commit -m "Remove large terraform and dependency files"
+   36  git push -u origin main2
+   37  rm -rf terraform/.terraform
+   38  git status
+   39  sudo apt install git-filter-repo
+   40  git filter-repo --path terraform/.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/linux_amd64/terraform-provider-aws_v5.100.0_x5 --invert-paths --force
+   41  git push -f origin main2
+   42  git branch
+   43  cd ..
+   44  git branch
+   45  cd flask-express-devops/
+   46  git branch
+   47  git fetch origin
+   48  git checkout main
+   49  git branch
+   50  git add .
+   51  git commit -m "Save current changes before merge"
+   52  git checkout main
+   53  git merge main2 --allow-unrelated-histories
+   54  git push origin main
+   55  clear
+   56  cd ..
+   57  cd flask-express-devops/
+   58  terraform destroy -auto-approve
+   59  cd terraform/
+   60  terraform destroy -auto-approve
+   61  terraform init
+   62  terraform destroy -auto-approve
+   63  cd ..
+   64  history
